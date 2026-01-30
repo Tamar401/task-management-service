@@ -1,10 +1,20 @@
 import Database from 'better-sqlite3';
 
 const dbFile = process.env.DB_FILE || './data.sqlite';
-export const db = new Database(dbFile);
+export const db = new Database(dbFile, { 
+  readonly: false,
+  fileMustExist: false,
+  timeout: 5000,
+  verbose: console.log
+});
 
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+try {
+  db.pragma('journal_mode = WAL');
+  db.pragma('foreign_keys = ON');
+  db.pragma('synchronous = NORMAL');
+} catch (e) {
+  console.warn('Warning setting pragmas:', e.message);
+}
 
 // Schema
 const schema = `
@@ -78,4 +88,5 @@ CREATE TABLE IF NOT EXISTS comments (
 
 db.exec(schema);
 
+export { db };
 export default db;

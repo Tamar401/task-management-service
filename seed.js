@@ -1,5 +1,5 @@
 import 'dotenv/config';
-import db from './src/db.js';
+import { db } from './src/db.js';
 import bcrypt from 'bcryptjs';
 
 function upsertUser(name, email, password, role='user') {

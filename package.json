@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "seed": "node seed.js"
+    "seed": "node seed.js",
+    "postinstall": "node -e \"console.log('Dependencies installed')\""
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -19,6 +20,6 @@
     "morgan": "^1.10.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }
