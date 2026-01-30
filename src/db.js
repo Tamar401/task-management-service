@@ -88,5 +88,4 @@ CREATE TABLE IF NOT EXISTS comments (
 
 db.exec(schema);
 
-export { db };
 export default db;
